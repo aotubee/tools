@@ -1,0 +1,71 @@
+<!DOCTYPE html>    
+<html lang="en">    
+<head>    
+    <meta charset="UTF-8">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    <title>登录与注册</title>    
+    <style>  
+        .form-container {  
+            display: none;  
+        }  
+        #login-form, #register-form {  
+            margin-top: 20px;  
+        }  
+    </style>  
+    <script>  
+        function showForm(formId) {  
+            var loginForm = document.getElementById('login-form');  
+            var registerForm = document.getElementById('register-form');  
+            loginForm.style.display = 'none';  
+            registerForm.style.display = 'none';  
+            var formToShow = document.getElementById(formId);  
+            formToShow.style.display = 'block';  
+        }  
+    </script>  
+</head>    
+<body>    
+    <h2>欢迎</h2>  
+    <button onclick="showForm('login-form')">登录</button>  
+    <button onclick="showForm('register-form')">注册</button>  
+      
+    <div id="login-form" class="form-container">  
+        <h3>登录</h3>  
+        <form method="POST" action="/login">  <!-- 假设有一个/login的路由处理登录 -->  
+            <label for="login-username">用户名:</label>    
+            <input type="text" id="login-username" name="username" required><br>    
+            <label for="login-password">密码:</label>    
+            <input type="password" id="login-password" name="password" required><br>    
+            <button type="submit">登录</button>    
+        </form>    
+        {% with messages = get_flashed_messages(with_categories=true) %}    
+          {% if messages %}    
+            <ul>    
+            {% for category, message in messages %}    
+              <li class="{{ category }}">{{ message }}</li>    
+            {% endfor %}    
+            </ul>    
+          {% endif %}    
+        {% endwith %}    
+    </div>  
+      
+    <div id="register-form" class="form-container">  
+        <h3>注册</h3>  
+        <form method="POST" action="/register">  <!-- 假设有一个/register的路由处理注册 -->  
+            <label for="register-username">用户名:</label>    
+            <input type="text" id="register-username" name="username" required><br>    
+            <label for="register-password">密码:</label>    
+            <input type="password" id="register-password" name="password" required><br>    
+            <button type="submit">注册</button>    
+        </form>    
+        {% with messages = get_flashed_messages(with_categories=true) %}    
+          {% if messages %}    
+            <ul>    
+            {% for category, message in messages %}    
+              <li class="{{ category }}">{{ message }}</li>    
+            {% endfor %}    
+            </ul>    
+          {% endif %}    
+        {% endwith %}    
+    </div>  
+</body>    
+</html>
