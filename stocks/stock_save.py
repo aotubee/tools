@@ -63,7 +63,7 @@ def save_to_csv(stock_data, version):
     将股票数据保存到CSV文件
     """
     try:
-        filename = "./test.csv"
+        filename = "./stocks.csv"
         
         # 打开文件进行写入
         with open(filename, 'w', newline='', encoding='utf-8-sig') as csvfile:
@@ -96,7 +96,7 @@ def display_csv_preview():
     显示CSV文件内容预览
     """
     try:
-        filename = "./test.csv"
+        filename = "./stocks.csv"
         
         # 检查文件是否存在
         if not os.path.exists(filename):
@@ -151,7 +151,7 @@ if __name__ == "__main__":
         print(f"{'='*60}")
         print(f"✓ 成功获取 {len(stock_list)} 条股票数据")
         print(f"✓ 数据已显示在控制台")
-        print(f"✓ 数据已保存到 ./test.csv 文件")
+        print(f"✓ 数据已保存到 ./stocks.csv 文件")
         
         # 可选：显示CSV文件预览
         choice = input("\n是否查看CSV文件内容预览？(y/N): ").strip().lower()
